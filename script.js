@@ -94,10 +94,10 @@ onScroll();
 // 4. Hero Typing Effect
 const typedSpan = document.getElementById('typing-text');
 const roles = [
-    'resilient cloud pipelines.',
-    'Airflow & Databricks DAGs.',
-    'real-time analytics & BI.',
-    'LLM & pgvector AI agents.'
+    'Kafka–Iceberg CDC pipelines.',
+    'fast cloud lakehouses.',
+    'FastAPI & AI automation.',
+    'executive analytics & BI.'
 ];
 let roleIdx = 0;
 let charIdx = 0;
@@ -137,39 +137,39 @@ document.addEventListener('DOMContentLoaded', () => {
 const PIPELINE_MODES = {
     batch: {
         nodes: {
-            src1: 'SharePoint',
-            src2: 'MySQL / ERP',
-            orch: 'Airflow',
-            orchSub: 'Daily DAGs',
-            trans: 'Databricks',
-            transSub: 'Spark · dbt',
-            out1: 'VerticaDB',
-            out2: 'Power BI'
+            src1: 'MongoDB CDC',
+            src2: 'Warranty Logs',
+            orch: 'Kafka',
+            orchSub: '5M–10M rows',
+            trans: 'Iceberg',
+            transSub: 'Partitioned',
+            out1: '~30 Dashboards',
+            out2: 'Exec Savings'
         },
         stages: {
             ingest: {
-                title: 'STAGE: BATCH INGESTION',
-                metric: 'SLA: 99.9%',
-                desc: 'Automated extraction from enterprise SharePoint, MySQL, and transactional systems with schema checks and fault-tolerant retries.',
-                tags: ['Python', 'SharePoint', 'MySQL', 'Azure Data Factory']
+                title: 'STAGE: CDC & LOG INGESTION',
+                metric: '5M–10M records',
+                desc: 'Architected Kafka–MongoDB–Iceberg CDC ingestion and unstructured warranty log pipelines (~2K visits/mo) with ~10min end-to-end latency.',
+                tags: ['MongoDB CDC', 'Apache Kafka', 'Python', 'Schema Validation']
             },
             orchestrate: {
-                title: 'STAGE: ORCHESTRATION',
-                metric: '10k+ SKUs / run',
-                desc: 'Production Apache Airflow DAGs managing daily dependencies, automated inventory validation, and sourcing workflow automation.',
-                tags: ['Apache Airflow', 'Docker', 'Python', 'Alerting']
+                title: 'STAGE: STREAM & ORCHESTRATION',
+                metric: '~10min latency',
+                desc: 'Reliable Kafka streaming and Apache Airflow orchestration powering ~30 downstream dashboards and 10k+ SKU validations.',
+                tags: ['Apache Kafka', 'Apache Airflow', 'Docker', 'Alerting']
             },
             transform: {
-                title: 'STAGE: LAKEHOUSE TRANSFORM',
-                metric: '60% faster SQL',
-                desc: 'Modular dbt models, Spark transformations, and query tuning on Databricks & Snowflake turning raw data into clean gold tables.',
-                tags: ['Databricks', 'Spark', 'dbt', 'Snowflake']
+                title: 'STAGE: ICEBERG LAKEHOUSE',
+                metric: '75% faster (20m→5m)',
+                desc: 'Cut Apache Iceberg query runtime by 75% and lowered storage overhead via custom partitioning and automated snapshot expiry.',
+                tags: ['Apache Iceberg', 'Databricks', 'Spark', 'dbt']
             },
             serve: {
-                title: 'STAGE: ANALYTICS & SERVING',
-                metric: '12 Regions',
-                desc: 'High-speed analytical tables in VerticaDB powering executive Power BI dashboards, Retool apps, and forecasting models.',
-                tags: ['VerticaDB', 'Power BI', 'Retool', 'Prophet / LSTM']
+                title: 'STAGE: EXECUTIVE ANALYTICS',
+                metric: '$1M–$1.5M/mo saved',
+                desc: 'Modeled operational and warranty data into ~30 dashboards, surfacing $1M–$1.5M/mo in savings for executive leadership.',
+                tags: ['Power BI', 'Executive Dashboards', 'Retool', 'SQL']
             }
         }
     },
@@ -213,39 +213,39 @@ const PIPELINE_MODES = {
     },
     ai: {
         nodes: {
-            src1: 'SQL Tables',
-            src2: 'Docs / PDFs',
-            orch: 'Embeddings',
-            orchSub: 'Chunk & Index',
-            trans: 'pgvector',
-            transSub: 'LlamaIndex',
-            out1: 'MCP Server',
+            src1: 'Feedback Data',
+            src2: 'SQL Tables',
+            orch: 'FastAPI',
+            orchSub: '20x Faster',
+            trans: 'Claude Skills',
+            transSub: 'pgvector · RAG',
+            out1: 'Auto QA',
             out2: 'DB AI Agent'
         },
         stages: {
             ingest: {
-                title: 'STAGE: KNOWLEDGE SOURCES',
-                metric: 'Structured + Docs',
-                desc: 'Connecting relational databases and unstructured documentation into unified retrieval pipelines for natural-language querying.',
-                tags: ['PostgreSQL', 'Python', 'Document Loaders']
+                title: 'STAGE: MULTILINGUAL & DB DATA',
+                metric: 'Cross-Team',
+                desc: 'Connecting multilingual Berlin team feedback streams and production tables into automated AI & validation workflows.',
+                tags: ['PostgreSQL', 'Python', 'FastAPI']
             },
             orchestrate: {
-                title: 'STAGE: INDEXING & RAG',
-                metric: 'Vector Search',
-                desc: 'Chunking, embedding generation, and semantic retrieval built with LangChain and LlamaIndex starters.',
-                tags: ['LlamaIndex', 'LangChain', 'Embeddings']
+                title: 'STAGE: FASTAPI TRANSLATION',
+                metric: '20x Speedup',
+                desc: 'Developed a FastAPI feedback translation wrapper cutting processing time by 20x for the Berlin team.',
+                tags: ['FastAPI', 'Async Python', 'Translation Pipelines']
             },
             transform: {
-                title: 'STAGE: VECTOR STORE & TOOLS',
-                metric: 'pgvector',
-                desc: 'Hybrid SQL + vector similarity search using pgvector so LLMs ground answers directly in live database records.',
-                tags: ['pgvector', 'RAG', 'Open-Source LLMs']
+                title: 'STAGE: CLAUDE SKILLS & RAG',
+                metric: 'Zero Manual QA',
+                desc: 'Built custom Claude skills for cross-team data validation alongside LlamaIndex + pgvector RAG agents.',
+                tags: ['Claude Skills', 'LlamaIndex', 'pgvector', 'MCP']
             },
             serve: {
-                title: 'STAGE: AI AGENTS & MCP',
+                title: 'STAGE: AUTOMATED VALIDATION',
                 metric: 'Tool Calling',
-                desc: 'Model Context Protocol (MCP) servers and open-source database AI agents turning natural language into verified insights.',
-                tags: ['MCP', 'AI Agents', 'Text-to-SQL']
+                desc: 'Eliminating repetitive manual quality checks with repeatable AI skills, MCP tools, and natural-language DB agents.',
+                tags: ['Data Validation', 'MCP', 'AI Agents']
             }
         }
     }
