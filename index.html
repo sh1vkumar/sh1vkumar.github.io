@@ -1,529 +1,809 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shivsk | Data Engineer</title>
-    <meta name="description" content="Portfolio of a Data Engineer specializing in Big Data, ETL, and Analytics.">
+    <title>Shiv | Data Engineer — Cloud Pipelines, Lakehouses &amp; Analytics</title>
+    <meta name="description" content="Portfolio of Shiv, Associate Data Engineer at Tesla Motors in Amsterdam. Building resilient Airflow DAGs, Databricks lakehouses, cloud ETL pipelines, and AI-powered analytics.">
+    <meta property="og:title" content="Shiv | Data Engineer">
+    <meta property="og:description" content="From raw data to real-time insight — building resilient cloud pipelines, lakehouses, and analytics.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sh1vkumar.github.io/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M18 42 L32 18 L46 42' fill='none' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='42' r='4' fill='%2306b6d4'/%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
+    <!-- Ambient Background Grid & Glow -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <nav class="navbar">
-        <div class="logo"><Portfolio</Portal></div>
-        <ul class="nav-links">
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="hamburger">
-            <i class="fas fa-bars"></i>
+    <!-- Navigation -->
+    <header class="navbar-wrapper">
+        <nav class="navbar" aria-label="Primary Navigation">
+            <a href="#hero" class="logo" aria-label="Shiv Portfolio Home">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span class="logo-text"><span class="logo-bracket">&lt;</span>shivsk<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span></span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+                <a href="#contact" class="nav-cta">Let's Talk</a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+            <ul>
+                <li><a href="#about" class="mobile-link">About</a></li>
+                <li><a href="#experience" class="mobile-link">Experience</a></li>
+                <li><a href="#projects" class="mobile-link">Projects</a></li>
+                <li><a href="#skills" class="mobile-link">Skills</a></li>
+                <li><a href="#certifications" class="mobile-link">Certifications</a></li>
+                <li><a href="#education" class="mobile-link">Education</a></li>
+                <li><a href="#contact" class="mobile-link">Contact</a></li>
+            </ul>
         </div>
-    </nav>
+    </header>
 
     <main>
-        <section id="hero" class="parallax-section">
-            <div class="hero-background">
-                <div class="hero-image-container">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Data Analytics" class="hero-bg-image">
-                    <div class="hero-overlay"></div>
-                </div>
-            </div>
-            <div class="hero-content hidden">
-                <!-- <div class="hero-profile">
-                    <div class="profile-image">
-                        <img src="/img/Photo.JPG" alt="Profile" class="profile-img">
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-grid">
+                <!-- Left Column: Identity & Intro -->
+                <div class="hero-intro reveal">
+                    <div class="status-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Associate Data Engineer @ Tesla &middot; Amsterdam</span>
                     </div>
-                </div> -->
-                <h1>Hi, I'm <span class="highlight">Shiv</span></h1>
-                <h2>I am a <span id="typing-text"></span></h2>
-                <p>From raw data to real-time insight - Building resilient cloud pipelines and analytics that teams actually use.</p>
-                <div class="cta-buttons">
-                    <a href="#experience" class="btn primary">View Work</a>
-                    <a href="#contact" class="btn secondary">Contact Me</a>
+
+                    <div class="hero-identity">
+                        <div class="profile-frame">
+                            <img src="img/Photo.JPG" alt="Portrait of Shiv" class="profile-img">
+                        </div>
+                        <div class="identity-meta">
+                            <p class="eyebrow mono">// data.engineering.studio</p>
+                            <h1>Hi, I'm <span class="gradient-text">Shiv</span></h1>
+                            <p class="role-line">
+                                <span class="role-prefix">Building</span>
+                                <span id="typing-text" class="typing-highlight"></span><span class="typing-cursor" aria-hidden="true"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="hero-summary">
+                        From raw data to real-time insight — designing resilient cloud pipelines, lakehouse architectures,
+                        and analytics systems that engineering and business teams actually rely on.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Explore Projects</span>
+                        </a>
+                        <a href="#experience" class="btn btn-secondary">
+                            <i class="fas fa-stream"></i>
+                            <span>Career Timeline</span>
+                        </a>
+                        <div class="hero-socials">
+                            <a href="https://github.com/sh1vkumar" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/shivskm/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#contact" class="social-pill" aria-label="Contact">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-stack-strip mono">
+                        <span>Airflow</span>
+                        <span>Databricks</span>
+                        <span>Snowflake</span>
+                        <span>Spark</span>
+                        <span>Kafka</span>
+                        <span>dbt</span>
+                        <span>Python</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Data Pipeline Studio -->
+                <div class="hero-studio reveal" aria-label="Interactive Data Pipeline Diagram">
+                    <div class="studio-card">
+                        <div class="studio-chrome">
+                            <div class="chrome-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="chrome-title mono">dag_id: shiv_data_platform.py</span>
+                            <span class="chrome-badge mono"><span class="live-dot"></span>ACTIVE</span>
+                        </div>
+
+                        <!-- Mode Switcher -->
+                        <div class="pipeline-modes" role="tablist" aria-label="Pipeline architecture modes">
+                            <button class="mode-btn active" data-mode="batch" role="tab" aria-selected="true" type="button">
+                                <i class="fas fa-wind"></i> Batch ETL
+                            </button>
+                            <button class="mode-btn" data-mode="streaming" role="tab" aria-selected="false" type="button">
+                                <i class="fas fa-bolt"></i> Streaming
+                            </button>
+                            <button class="mode-btn" data-mode="ai" role="tab" aria-selected="false" type="button">
+                                <i class="fas fa-brain"></i> AI / RAG
+                            </button>
+                        </div>
+
+                        <!-- Animated Pipeline Visual -->
+                        <div class="pipeline-canvas" id="pipeline-canvas">
+                            <svg class="pipeline-svg" viewBox="0 0 540 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+                                        <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.9" />
+                                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.35" />
+                                    </linearGradient>
+                                    <filter id="glowPacket" x="-50%" y="-50%" width="200%" height="200%">
+                                        <feGaussianBlur stdDeviation="3" result="blur" />
+                                        <feMerge>
+                                            <feMergeNode in="blur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Top & bottom branches from Source -> Ingest -> Transform -> Serve -->
+                                <path id="path-1" class="pipe-track" d="M 88 68 C 138 68, 138 105, 195 105" stroke="url(#pipeGrad)" stroke-width="2" />
+                                <path id="path-2" class="pipe-track" d="M 88 148 C 138 148, 138 105, 195 105" stroke="url(#pipeGrad)" stroke-width="2" />
+                                <path id="path-3" class="pipe-track" d="M 275 105 L 345 105" stroke="url(#pipeGrad)" stroke-width="2.5" />
+                                <path id="path-4" class="pipe-track" d="M 425 105 C 455 105, 455 68, 488 68" stroke="url(#pipeGrad)" stroke-width="2" />
+                                <path id="path-5" class="pipe-track" d="M 425 105 C 455 105, 455 148, 488 148" stroke="url(#pipeGrad)" stroke-width="2" />
+
+                                <!-- Animated Packets -->
+                                <circle r="4" fill="#10b981" filter="url(#glowPacket)">
+                                    <animateMotion dur="2.4s" repeatCount="indefinite">
+                                        <mpath href="#path-1" />
+                                    </animateMotion>
+                                </circle>
+                                <circle r="4" fill="#06b6d4" filter="url(#glowPacket)">
+                                    <animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite">
+                                        <mpath href="#path-2" />
+                                    </animateMotion>
+                                </circle>
+                                <circle r="4.5" fill="#34d399" filter="url(#glowPacket)">
+                                    <animateMotion dur="1.7s" repeatCount="indefinite">
+                                        <mpath href="#path-3" />
+                                    </animateMotion>
+                                </circle>
+                                <circle r="4" fill="#06b6d4" filter="url(#glowPacket)">
+                                    <animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite">
+                                        <mpath href="#path-4" />
+                                    </animateMotion>
+                                </circle>
+                                <circle r="4" fill="#10b981" filter="url(#glowPacket)">
+                                    <animateMotion dur="2.5s" begin="1.1s" repeatCount="indefinite">
+                                        <mpath href="#path-5" />
+                                    </animateMotion>
+                                </circle>
+                            </svg>
+
+                            <!-- Interactive Nodes -->
+                            <div class="pipeline-nodes">
+                                <div class="node-col">
+                                    <button class="dag-node active" data-stage="ingest" type="button">
+                                        <i class="fas fa-database"></i>
+                                        <span class="node-label" id="node-src-1">SharePoint</span>
+                                    </button>
+                                    <button class="dag-node" data-stage="ingest" type="button">
+                                        <i class="fas fa-satellite-dish"></i>
+                                        <span class="node-label" id="node-src-2">IoT / APIs</span>
+                                    </button>
+                                </div>
+
+                                <div class="node-col">
+                                    <button class="dag-node dag-node-core" data-stage="orchestrate" type="button">
+                                        <i class="fas fa-wind"></i>
+                                        <span class="node-label" id="node-orch">Airflow</span>
+                                        <span class="node-sub mono" id="node-orch-sub">DAGs</span>
+                                    </button>
+                                </div>
+
+                                <div class="node-col">
+                                    <button class="dag-node dag-node-core" data-stage="transform" type="button">
+                                        <i class="fas fa-cubes"></i>
+                                        <span class="node-label" id="node-trans">Databricks</span>
+                                        <span class="node-sub mono" id="node-trans-sub">Spark · dbt</span>
+                                    </button>
+                                </div>
+
+                                <div class="node-col">
+                                    <button class="dag-node" data-stage="serve" type="button">
+                                        <i class="fas fa-chart-line"></i>
+                                        <span class="node-label" id="node-out-1">VerticaDB</span>
+                                    </button>
+                                    <button class="dag-node" data-stage="serve" type="button">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <span class="node-label" id="node-out-2">Power BI</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inspector Panel -->
+                        <div class="studio-inspector">
+                            <div class="inspector-header mono">
+                                <span id="inspector-stage">STAGE: INGESTION &amp; SOURCES</span>
+                                <span id="inspector-latency" class="inspector-metric">SLA: 99.9%</span>
+                            </div>
+                            <p id="inspector-desc">
+                                Automated extraction from SharePoint, REST APIs, and 13+ campus IoT streams with schema validation and fault-tolerant retries.
+                            </p>
+                            <div class="inspector-tags mono" id="inspector-tags">
+                                <span>Python</span>
+                                <span>SharePoint</span>
+                                <span>AWS IoT</span>
+                                <span>Azure Data Factory</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="content-section">
-            <div class="container hidden">
-                <h2 class="section-title"><i class="fas fa-user"></i> About Me</h2>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>I am a passionate Data Engineer based in Amsterdam, currently working at Tesla Motors. With a
-                            strong foundation in Electronics and specialized Master's in Data Analytics & AI, I bridge
-                            the gap between complex data systems and business value.</p>
-                        <p>From optimizing SQL queries to reducing execution time by 60%, to managing daily Airflow DAGs
-                            for global data pipelines, I thrive on solving scalability challenges. I'm also an amateur
-                            rock climber and avid badminton player.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="content-section">
+        <!-- ABOUT & IMPACT BENTO -->
+        <section id="about" class="section">
             <div class="container">
-                <h2 class="section-title hidden"><i class="fas fa-briefcase"></i> Experience</h2>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow mono">01 // OVERVIEW</span>
+                    <h2 class="section-title">Engineering Reliable Data Systems</h2>
+                    <p class="section-subtitle">Bridging raw infrastructure, modern cloud warehouses, and actionable business decisions.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Main Bio Card -->
+                    <article class="bento-card bento-bio reveal">
+                        <div class="card-kicker mono"><i class="fas fa-terminal"></i> about.md</div>
+                        <h3>Data Engineer based in Amsterdam, currently at Tesla Motors.</h3>
+                        <p>
+                            With a foundation in Electronics &amp; Communication Engineering and an MSc in Data Analytics &amp; AI
+                            from EDHEC Business School, I focus on turning messy, high-volume operational data into dependable
+                            analytics platforms.
+                        </p>
+                        <p>
+                            Across Tesla, SES Satellites, Workwize, and PwC, I've orchestrated daily Airflow DAGs, migrated
+                            enterprise workloads to VerticaDB and Databricks, tuned slow SQL pipelines, and shipped executive
+                            dashboards. Off the clock, you'll find me chasing mountains, rock climbing, or on a badminton court.
+                        </p>
+                        <div class="bio-highlights">
+                            <span class="bio-chip"><i class="fas fa-map-marker-alt"></i> Amsterdam, NL</span>
+                            <span class="bio-chip"><i class="fas fa-mountain"></i> Rock Climbing</span>
+                            <span class="bio-chip"><i class="fas fa-table-tennis-paddle-ball"></i> Badminton</span>
+                        </div>
+                    </article>
+
+                    <!-- Metric Bento Cards -->
+                    <div class="bento-metrics">
+                        <div class="metric-card reveal">
+                            <span class="metric-value mono" data-target="60" data-suffix="%">60%</span>
+                            <h4>Faster SQL Queries</h4>
+                            <p>Reduced MySQL retrieval execution time through indexing and query refactoring at Workwize.</p>
+                        </div>
+                        <div class="metric-card reveal">
+                            <span class="metric-value mono" data-target="10" data-suffix="k+">10k+</span>
+                            <h4>SKUs Validated</h4>
+                            <p>Automated Airflow inventory validation pipelines maintaining cross-system data integrity.</p>
+                        </div>
+                        <div class="metric-card reveal">
+                            <span class="metric-value mono" data-target="15" data-suffix="%">15%</span>
+                            <h4>Forecast Lift</h4>
+                            <p>Improved regional sales forecasting accuracy across 12 regions using ARIMA, Prophet &amp; LSTM.</p>
+                        </div>
+                        <div class="metric-card reveal">
+                            <span class="metric-value mono" data-target="20" data-suffix="GB+">20GB+</span>
+                            <h4>IoT Telemetry</h4>
+                            <p>Processed 2 years of multi-sensor AWS DynamoDB &amp; Lambda streams with 20% lower latency.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE TIMELINE -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow mono">02 // EXPERIENCE</span>
+                    <h2 class="section-title">Career Trajectory</h2>
+                    <p class="section-subtitle">Production data engineering and analytics across automotive, aerospace, SaaS, and consulting.</p>
+                </div>
+
                 <div class="timeline">
                     <!-- Tesla -->
-                    <div class="timeline-item hidden">
-                        <div class="timeline-content">
-                            <div class="company-header">
-                                <img src="img/tesla-logo-png_seeklogo-365010.png" alt="Tesla" class="company-logo">
-                                <div class="job-info">
-                                    <span class="timeline-date">Nov 2025 – Present</span>
-                                    <h3>Associate Data Engineer</h3>
-                                    <h4>Tesla Motors — Amsterdam, Netherlands</h4>
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker is-current" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-top">
+                                <div class="company-badge">
+                                    <img src="img/tesla-logo-png_seeklogo-365010.png" alt="Tesla Motors logo" loading="lazy">
+                                </div>
+                                <div class="role-meta">
+                                    <div class="role-row">
+                                        <h3>Associate Data Engineer</h3>
+                                        <span class="date-pill is-current mono">Nov 2025 – Present</span>
+                                    </div>
+                                    <p class="company-sub">Tesla Motors &middot; Amsterdam, Netherlands</p>
                                 </div>
                             </div>
-                            <ul>
-                                <li>Manage Airflow DAGs daily to ensure smooth pipeline orchestration.</li>
-                                <li>Build pipeline to migrate data from SharePoint to VerticaDB.</li>
+                            <ul class="achievement-list">
+                                <li>Manage and monitor production <strong>Apache Airflow DAGs</strong> daily to guarantee reliable pipeline orchestration.</li>
+                                <li>Architect and build data migration pipelines moving operational datasets from <strong>SharePoint to VerticaDB</strong>.</li>
                             </ul>
+                            <div class="role-tags mono">
+                                <span>Apache Airflow</span>
+                                <span>VerticaDB</span>
+                                <span>Python</span>
+                                <span>SharePoint</span>
+                                <span>SQL</span>
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- SES -->
-                    <div class="timeline-item hidden">
-                        <div class="timeline-content">
-                            <div class="company-header">
-                                <img src="img/ses_logo.svg" alt="SES" class="company-logo">
-                                <div class="job-info">
-                                    <span class="timeline-date">July 2025 – Oct 2025</span>
-                                    <h3>Data Analyst Intern</h3>
-                                    <h4>SES Satellites — Luxembourg</h4>
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-top">
+                                <div class="company-badge">
+                                    <img src="img/ses_logo.svg" alt="SES Satellites logo" loading="lazy">
+                                </div>
+                                <div class="role-meta">
+                                    <div class="role-row">
+                                        <h3>Data Analyst Intern</h3>
+                                        <span class="date-pill mono">Jul 2025 – Oct 2025</span>
+                                    </div>
+                                    <p class="company-sub">SES Satellites &middot; Luxembourg</p>
                                 </div>
                             </div>
-                            <ul>
-                                <li>Migrating Data from SharePoint to Databricks to track SLAs.</li>
-                                <li>Building Power BI Dashboards for tracking Microsoft and Amdocs related licensing.
-                                </li>
-                                <li>Creating reports for Cloud security on onboarding assets.</li>
+                            <ul class="achievement-list">
+                                <li>Migrated SLA tracking datasets from <strong>SharePoint to Databricks</strong> for centralized lakehouse reporting.</li>
+                                <li>Built interactive <strong>Power BI dashboards</strong> tracking Microsoft and Amdocs enterprise licensing.</li>
+                                <li>Designed cloud security reporting to monitor onboarding compliance across cloud assets.</li>
                             </ul>
+                            <div class="role-tags mono">
+                                <span>Databricks</span>
+                                <span>Power BI</span>
+                                <span>Cloud Security</span>
+                                <span>SharePoint</span>
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Workwize -->
-                    <div class="timeline-item hidden">
-                        <div class="timeline-content">
-                            <div class="company-header">
-                                <img src="img/Workwize_jpg_logo.png" alt="Workwize" class="company-logo">
-                                <div class="job-info">
-                                    <span class="timeline-date">Aug 2024 – Feb 2025</span>
-                                    <h3>Data Engineer</h3>
-                                    <h4>Workwize B.V — Amsterdam (Remote)</h4>
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-top">
+                                <div class="company-badge">
+                                    <img src="img/Workwize_jpg_logo.png" alt="Workwize logo" loading="lazy">
+                                </div>
+                                <div class="role-meta">
+                                    <div class="role-row">
+                                        <h3>Data Engineer</h3>
+                                        <span class="date-pill mono">Aug 2024 – Feb 2025</span>
+                                    </div>
+                                    <p class="company-sub">Workwize B.V &middot; Amsterdam (Remote)</p>
                                 </div>
                             </div>
-                            <ul>
-                                <li>Optimized MySQL queries to enhance data retrieval efficiency, reducing query
-                                    execution time by 60%.</li>
-                                <li>Built an ETL pipeline for sourcing request automation using Apache Airflow,
-                                    streamlining sourcing operations.</li>
-                                <li>Created workflows for automated inventory validation, ensuring data integrity across
-                                    10,000+ SKUs.</li>
-                                <li>Developed interactive Retool dashboards, enhancing real-time monitoring of business
-                                    KPIs.</li>
+                            <ul class="achievement-list">
+                                <li>Optimized MySQL queries to enhance data retrieval efficiency, <strong>reducing execution time by 60%</strong>.</li>
+                                <li>Engineered an <strong>Apache Airflow ETL pipeline</strong> automating sourcing request operations end-to-end.</li>
+                                <li>Created automated inventory validation workflows ensuring data integrity across <strong>10,000+ SKUs</strong>.</li>
+                                <li>Developed interactive <strong>Retool dashboards</strong> for real-time operational KPI monitoring.</li>
                             </ul>
+                            <div class="role-tags mono">
+                                <span>Apache Airflow</span>
+                                <span>MySQL</span>
+                                <span>Python</span>
+                                <span>Retool</span>
+                                <span>ETL</span>
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- PwC -->
-                    <div class="timeline-item hidden">
-                        <div class="timeline-content">
-                            <div class="company-header">
-                                <img src="img/pricewaterhousecoopers-pwc-logo-png_seeklogo-619359.png" alt="PwC" class="company-logo">
-                                <div class="job-info">
-                                    <span class="timeline-date">Sept 2021 – Aug 2023</span>
-                                    <h3>Data Analyst (Associate)</h3>
-                                    <h4>PriceWaterhouse Coopers (PwC) — Bengaluru, India</h4>
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-top">
+                                <div class="company-badge">
+                                    <img src="img/pricewaterhousecoopers-pwc-logo-png_seeklogo-619359.png" alt="PwC logo" loading="lazy">
+                                </div>
+                                <div class="role-meta">
+                                    <div class="role-row">
+                                        <h3>Data Analyst (Associate)</h3>
+                                        <span class="date-pill mono">Sep 2021 – Aug 2023</span>
+                                    </div>
+                                    <p class="company-sub">PricewaterhouseCoopers (PwC) &middot; Bengaluru, India</p>
                                 </div>
                             </div>
-                            <ul>
-                                <li>Built time-series forecasting models (ARIMA, Prophet, LSTM) for sales predictions,
-                                    improving forecast accuracy by 15% across 12 regions.</li>
-                                <li>Created robust data pipelines using Azure Data Factory and Apache Spark to process
-                                    large volumes of transactional data.</li>
-                                <li>Developed Power BI dashboards for executive leadership to monitor KPIs, sales
-                                    funnels, and regional performance.</li>
+                            <ul class="achievement-list">
+                                <li>Built time-series forecasting models (<strong>ARIMA, Prophet, LSTM</strong>) for sales predictions, improving forecast accuracy by <strong>15% across 12 regions</strong>.</li>
+                                <li>Developed scalable data pipelines using <strong>Azure Data Factory and Apache Spark</strong> for large-scale transactional workloads.</li>
+                                <li>Delivered executive <strong>Power BI dashboards</strong> monitoring KPIs, sales funnels, and regional growth.</li>
                             </ul>
+                            <div class="role-tags mono">
+                                <span>Azure Data Factory</span>
+                                <span>Apache Spark</span>
+                                <span>Power BI</span>
+                                <span>Prophet / LSTM</span>
+                                <span>Python</span>
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Netra -->
-                    <div class="timeline-item hidden">
-                        <div class="timeline-content">
-                            <div class="company-header">
-                                <img src="img/large_1143_89251cc92c_13aa86a7c7.png" alt="KLE University" class="company-logo">
-                                <div class="job-info">
-                                    <span class="timeline-date">June 2019 – May 2021</span>
-                                    <h3>Data Analyst Intern</h3>
-                                    <h4>Netra, KLE Technological University — Hubli, India</h4>
+                    <!-- Netra / KLE -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-top">
+                                <div class="company-badge">
+                                    <img src="img/large_1143_89251cc92c_13aa86a7c7.png" alt="KLE Technological University logo" loading="lazy">
+                                </div>
+                                <div class="role-meta">
+                                    <div class="role-row">
+                                        <h3>Data Analyst Intern</h3>
+                                        <span class="date-pill mono">Jun 2019 – May 2021</span>
+                                    </div>
+                                    <p class="company-sub">Netra, KLE Technological University &middot; Hubli, India</p>
                                 </div>
                             </div>
-                            <ul>
-                                <li>Analyzed 2 years of water consumption data from 13 IoT sensors across campus,
-                                    managing 20GB+ in AWS DynamoDB.</li>
-                                <li>Optimized data integration processes, reducing data latency by 20% through efficient
-                                    use of AWS IoT and Lambda functions.</li>
-                                <li>Applied time series forecasting models for consumption forecasting, achieving 85%
-                                    accuracy in 1-month predictions.</li>
+                            <ul class="achievement-list">
+                                <li>Analyzed 2 years of water consumption data from <strong>13 campus IoT sensors</strong>, managing <strong>20GB+ in AWS DynamoDB</strong>.</li>
+                                <li>Streamlined ingestion using <strong>AWS IoT and Lambda</strong>, cutting end-to-end data latency by <strong>20%</strong>.</li>
+                                <li>Applied time-series forecasting models achieving <strong>85% accuracy</strong> on 1-month consumption forecasts.</li>
                             </ul>
+                            <div class="role-tags mono">
+                                <span>AWS IoT</span>
+                                <span>AWS Lambda</span>
+                                <span>DynamoDB</span>
+                                <span>Time-Series ML</span>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="projects" class="content-section">
+        <!-- FEATURED PROJECTS (FILTERABLE + GITHUB LIVE + FALLBACK) -->
+        <section id="projects" class="section">
             <div class="container">
-                <h2 class="section-title hidden"><i class="fas fa-code"></i> Featured Projects</h2>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow mono">03 // PROJECTS</span>
+                    <h2 class="section-title">Featured Engineering Work</h2>
+                    <p class="section-subtitle">Synced with GitHub — real-time pipelines, cloud data warehouses, AI agents, and analytics.</p>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="projects-toolbar reveal">
+                    <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filter projects by category">
+                        <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true" type="button">All</button>
+                        <button class="filter-pill" data-filter="pipelines" role="tab" aria-selected="false" type="button">Data Pipelines</button>
+                        <button class="filter-pill" data-filter="ai" role="tab" aria-selected="false" type="button">AI &amp; RAG</button>
+                        <button class="filter-pill" data-filter="analytics" role="tab" aria-selected="false" type="button">Analytics &amp; BI</button>
+                        <button class="filter-pill" data-filter="other" role="tab" aria-selected="false" type="button">Web3 &amp; Core</button>
+                    </div>
+                    <div class="projects-source mono" id="projects-source">
+                        <span class="source-dot"></span>
+                        <span>Syncing GitHub…</span>
+                    </div>
+                </div>
+
                 <div id="projects-grid" class="projects-grid">
-                    <!-- Projects will be loaded from GitHub API -->
-                    <div class="loading-spinner">
-                        <i class="fas fa-spinner fa-spin"></i>
-                        <p>Loading projects from GitHub...</p>
+                    <!-- Populated dynamically with live GitHub data + static fallback -->
+                </div>
+
+                <div class="projects-footer reveal">
+                    <button id="toggle-more-projects" class="btn btn-secondary" type="button" hidden>
+                        <span>Show All Repositories</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <a href="https://github.com/sh1vkumar?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                        <i class="fab fa-github"></i>
+                        <span>Browse Full GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow mono">04 // STACK</span>
+                    <h2 class="section-title">Technical Toolkit</h2>
+                    <p class="section-subtitle">Tools and platforms I use across ingestion, orchestration, modeling, ML, and visualization.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-group reveal">
+                        <div class="skill-group-header">
+                            <span class="skill-group-icon"><i class="fas fa-server"></i></span>
+                            <h3>Data Engineering &amp; Cloud</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><i class="fas fa-wind"></i> Apache Airflow</span>
+                            <span class="skill-chip"><i class="fas fa-cubes"></i> Databricks</span>
+                            <span class="skill-chip"><i class="fas fa-snowflake"></i> Snowflake</span>
+                            <span class="skill-chip"><i class="fas fa-bolt"></i> Apache Spark</span>
+                            <span class="skill-chip"><i class="fas fa-stream"></i> Apache Kafka</span>
+                            <span class="skill-chip"><i class="fas fa-code-branch"></i> dbt</span>
+                            <span class="skill-chip"><i class="fas fa-database"></i> VerticaDB</span>
+                            <span class="skill-chip"><i class="fab fa-aws"></i> AWS</span>
+                            <span class="skill-chip"><i class="fab fa-microsoft"></i> Azure</span>
+                            <span class="skill-chip"><i class="fas fa-layer-group"></i> BigQuery</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-header">
+                            <span class="skill-group-icon"><i class="fas fa-code"></i></span>
+                            <h3>Languages &amp; Infrastructure</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
+                            <span class="skill-chip"><i class="fas fa-database"></i> SQL / MySQL</span>
+                            <span class="skill-chip"><i class="fab fa-java"></i> Java</span>
+                            <span class="skill-chip"><i class="fab fa-js-square"></i> JavaScript</span>
+                            <span class="skill-chip"><i class="fas fa-cubes"></i> Terraform</span>
+                            <span class="skill-chip"><i class="fab fa-docker"></i> Docker</span>
+                            <span class="skill-chip"><i class="fab fa-git-alt"></i> Git</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-header">
+                            <span class="skill-group-icon"><i class="fas fa-brain"></i></span>
+                            <h3>ML, AI &amp; Analytics</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><i class="fas fa-robot"></i> LlamaIndex / RAG</span>
+                            <span class="skill-chip"><i class="fas fa-network-wired"></i> LangChain &amp; MCP</span>
+                            <span class="skill-chip"><i class="fas fa-brain"></i> TensorFlow</span>
+                            <span class="skill-chip"><i class="fas fa-gears"></i> Scikit-learn</span>
+                            <span class="skill-chip"><i class="fas fa-chart-line"></i> Pandas &amp; NumPy</span>
+                            <span class="skill-chip"><i class="fas fa-book-open"></i> Jupyter</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-header">
+                            <span class="skill-group-icon"><i class="fas fa-chart-pie"></i></span>
+                            <h3>BI, Visualization &amp; Web3</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><i class="fas fa-chart-bar"></i> Power BI</span>
+                            <span class="skill-chip"><i class="fas fa-chart-pie"></i> Tableau</span>
+                            <span class="skill-chip"><i class="fas fa-sliders"></i> Retool</span>
+                            <span class="skill-chip"><i class="fab fa-ethereum"></i> Ethereum</span>
+                            <span class="skill-chip"><i class="fas fa-link"></i> Smart Contracts</span>
+                            <span class="skill-chip"><i class="fas fa-shield-halved"></i> DApps</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="certifications" class="content-section">
+        <!-- CERTIFICATIONS -->
+        <section id="certifications" class="section">
             <div class="container">
-                <h2 class="section-title"><i class="fas fa-certificate"></i> Certifications</h2>
-                <div class="cards-grid">
-                                        <div class="card hidden">
-                        <a href="https://credentials.databricks.com/bed70a8e-4ae0-4fd1-854b-babc46b6576c#acc.DMBW8lYp" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/Databricks.jpeg" alt="Databricks" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Academy Accreditation - Databricks Fundamentals</h3>
-                                    <h4>Databricks — Issued May 2025 · Expires May 2026</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow mono">05 // CREDENTIALS</span>
+                    <h2 class="section-title">Certifications</h2>
+                    <p class="section-subtitle">Verified credentials across Databricks, Cloud, SQL, and Python.</p>
+                </div>
 
-                    <div class="card hidden">
-                        <a href="https://learn.365datascience.com/certificates/CC-5717D1BB10/" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/365datascience_logo.jpeg" alt="365 Data Science" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Advanced SQL for Data Engineering</h3>
-                                    <h4>365 Data Science — Issued Nov 2024</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                <div class="certs-grid">
+                    <a href="https://credentials.databricks.com/bed70a8e-4ae0-4fd1-854b-babc46b6576c#acc.DMBW8lYp" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/Databricks.jpeg" alt="Databricks" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>Databricks Fundamentals</h3>
+                            <p class="cert-issuer">Databricks Academy</p>
+                            <span class="cert-date mono">Issued May 2025</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <div class="card hidden">
-                        <a href="https://www.datacamp.com/certificate/DE0012264099286" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/datacampinc_logo.jpeg" alt="DataCamp" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Data Engineer</h3>
-                                    <h4>DataCamp — Issued Jul 2024 · Expires Jul 2026</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="https://learn.365datascience.com/certificates/CC-5717D1BB10/" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/365datascience_logo.jpeg" alt="365 Data Science" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>Advanced SQL for Data Engineering</h3>
+                            <p class="cert-issuer">365 Data Science</p>
+                            <span class="cert-date mono">Issued Nov 2024</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <div class="card hidden">
-                        <a href="https://www.datacamp.com/certificate/DEA0019637871653" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/datacampinc_logo.jpeg" alt="DataCamp" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Data Engineer Associate</h3>
-                                    <h4>DataCamp — Issued Jul 2024 · Expires Jul 2026</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="https://www.datacamp.com/certificate/DE0012264099286" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/datacampinc_logo.jpeg" alt="DataCamp" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>Data Engineer</h3>
+                            <p class="cert-issuer">DataCamp</p>
+                            <span class="cert-date mono">Issued Jul 2024</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <div class="card hidden">
-                        <a href="https://www.datacamp.com/certificate/SQA0017835899397" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/datacampinc_logo.jpeg" alt="DataCamp" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Associate SQL</h3>
-                                    <h4>DataCamp — Issued May 2024 · Expires May 2026</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="https://www.datacamp.com/certificate/DEA0019637871653" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/datacampinc_logo.jpeg" alt="DataCamp" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>Data Engineer Associate</h3>
+                            <p class="cert-issuer">DataCamp</p>
+                            <span class="cert-date mono">Issued Jul 2024</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <div class="card hidden">
-                        <a href="https://www.credly.com/badges/950120d9-e62f-4780-b48d-383003b305c4/public_url" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/amazon_web_services_logo.jpeg" alt="AWS" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Amazon Web Services Cloud Practitioner</h3>
-                                    <h4>Amazon Web Services (AWS) — Issued Dec 2022</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="https://www.datacamp.com/certificate/SQA0017835899397" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/datacampinc_logo.jpeg" alt="DataCamp" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>Associate SQL</h3>
+                            <p class="cert-issuer">DataCamp</p>
+                            <span class="cert-date mono">Issued May 2024</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <div class="card hidden">
-                        <a href="https://www.credly.com/badges/a8aebe9a-670a-4a8a-8db1-983c568b9690" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/python_dev_logo.jpeg" alt="PCAP" class="company-logo">
-                                <div class="card-info">
-                                    <h3>PCAP - Certified Associate in Python Programming</h3>
-                                    <h4>Python Developer — Issued Mar 2022</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="https://www.credly.com/badges/950120d9-e62f-4780-b48d-383003b305c4/public_url" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/amazon_web_services_logo.jpeg" alt="AWS" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>AWS Certified Cloud Practitioner</h3>
+                            <p class="cert-issuer">Amazon Web Services</p>
+                            <span class="cert-date mono">Issued Dec 2022</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <div class="card hidden">
-                        <a href="https://www.hackerrank.com/certificates/ac8d24617030" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/hackerrank_logo.jpeg" alt="HackerRank" class="company-logo">
-                                <div class="card-info">
-                                    <h3>SQL</h3>
-                                    <h4>HackerRank — Issued Jan 2022</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="https://www.credly.com/badges/a8aebe9a-670a-4a8a-8db1-983c568b9690" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/python_dev_logo.jpeg" alt="Python Institute" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>PCAP – Certified Associate in Python</h3>
+                            <p class="cert-issuer">Python Institute</p>
+                            <span class="cert-date mono">Issued Mar 2022</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <div class="card hidden">
-                        <a href="https://www.credly.com/badges/d0ba078a-c35f-4724-9ae5-6195cb6515e5/public_url" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/pricewaterhousecoopers-pwc-logo-png_seeklogo-619359.png" alt="PwC" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Digital Acumen</h3>
-                                    <h4>PwC India — Issued Nov 2021</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="https://www.hackerrank.com/certificates/ac8d24617030" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/hackerrank_logo.jpeg" alt="HackerRank" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>SQL Certification</h3>
+                            <p class="cert-issuer">HackerRank</p>
+                            <span class="cert-date mono">Issued Jan 2022</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
 
-                    <!-- <div class="card hidden expired">
-                        <a href="https://cloud.google.com" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/google_logo.jpeg" alt="Google" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Associate Cloud Engineer</h3>
-                                    <h4>Google — Issued Jan 2022 · Expires Jan 2024</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="card hidden expired">
-                        <a href="https://www.credly.com/badges/986ea129-bf00-48b3-b560-e75ee8fecbde/public_url" target="_blank" class="cert-link">
-                            <div class="card-header">
-                                <img src="img/microsoft_logo.jpeg" alt="Microsoft" class="company-logo">
-                                <div class="card-info">
-                                    <h3>Azure AI Engineer Associate</h3>
-                                    <h4>Microsoft — Issued Oct 2022 · Expires Oct 2023</h4>
-                                </div>
-                            </div>
-                        </a>
-                    </div> -->
+                    <a href="https://www.credly.com/badges/d0ba078a-c35f-4724-9ae5-6195cb6515e5/public_url" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
+                        <div class="cert-logo"><img src="img/pricewaterhousecoopers-pwc-logo-png_seeklogo-619359.png" alt="PwC" loading="lazy"></div>
+                        <div class="cert-body">
+                            <h3>Digital Acumen</h3>
+                            <p class="cert-issuer">PwC India</p>
+                            <span class="cert-date mono">Issued Nov 2021</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-ext" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <section id="education" class="content-section">
+        <!-- EDUCATION -->
+        <section id="education" class="section section-alt">
             <div class="container">
-                <h2 class="section-title hidden"><i class="fas fa-graduation-cap"></i> Education</h2>
-                <div class="cards-grid">
-                    <div class="card hidden">
-                        <h3>MSc in Data Analytics & AI</h3>
-                        <h4>EDHEC Business School — Lille, France</h4>
-                        <p class="date">Aug 2023 – June 2024</p>
-                        <p class="details">Cost Accounting & Finance, Data Visualization, Statistical Modeling, Data
-                            Analysis</p>
-                    </div>
-                    <div class="card hidden">
-                        <h3>B.E. in Electronics & Communication</h3>
-                        <h4>KLE Technological University — Hubli, India</h4>
-                        <p class="date">Aug 2017 – May 2021</p>
-                        <p class="details">Python, C++, Statistics, Machine Learning</p>
-                    </div>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow mono">06 // EDUCATION</span>
+                    <h2 class="section-title">Academic Foundation</h2>
                 </div>
-            </div>
-        </section>
 
-        <section id="skills" class="content-section">
-            <div class="container">
-                <h2 class="section-title hidden"><i class="fas fa-cogs"></i> Technical Skills</h2>
+                <div class="edu-grid">
+                    <article class="edu-card reveal">
+                        <div class="edu-top">
+                            <span class="edu-icon"><i class="fas fa-graduation-cap"></i></span>
+                            <span class="date-pill mono">Aug 2023 – Jun 2024</span>
+                        </div>
+                        <h3>MSc in Data Analytics &amp; Artificial Intelligence</h3>
+                        <p class="edu-school">EDHEC Business School &middot; Lille, France</p>
+                        <div class="edu-tags mono">
+                            <span>Statistical Modeling</span>
+                            <span>Data Visualization</span>
+                            <span>Data Analysis</span>
+                            <span>Finance &amp; Cost Accounting</span>
+                        </div>
+                    </article>
 
-                <div class="skills-category hidden">
-                    <h3>Core & Languages</h3>
-                    <div class="tags">
-                        <div class="skill-icon-card">
-                            <i class="fab fa-python"></i>
+                    <article class="edu-card reveal">
+                        <div class="edu-top">
+                            <span class="edu-icon"><i class="fas fa-microchip"></i></span>
+                            <span class="date-pill mono">Aug 2017 – May 2021</span>
+                        </div>
+                        <h3>B.E. in Electronics &amp; Communication</h3>
+                        <p class="edu-school">KLE Technological University &middot; Hubli, India</p>
+                        <div class="edu-tags mono">
                             <span>Python</span>
+                            <span>C++</span>
+                            <span>Statistics</span>
+                            <span>Machine Learning</span>
                         </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-database"></i>
-                            <span>SQL/MySQL</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fab fa-java"></i>
-                            <span>Java</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fab fa-js-square"></i>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-server"></i>
-                            <span>Terraform</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category hidden">
-                    <h3>Data Engineering & Cloud</h3>
-                    <div class="tags">
-                        <div class="skill-icon-card">
-                            <i class="fas fa-wind"></i>
-                            <span>Airflow</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-snowflake"></i>
-                            <span>Snowflake</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fab fa-aws"></i>
-                            <span>AWS</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fab fa-microsoft"></i>
-                            <span>Azure</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-bolt"></i>
-                            <span>Spark</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-cubes"></i>
-                            <span>Databricks</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-layer-group"></i>
-                            <span>BigQuery</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-stream"></i>
-                            <span>Kafka</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-code-branch"></i>
-                            <span>dbt</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category hidden">
-                    <h3>Machine Learning & Analytics</h3>
-                    <div class="tags">
-                        <div class="skill-icon-card">
-                            <i class="fas fa-brain"></i>
-                            <span>TensorFlow</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-robot"></i>
-                            <span>Scikit-learn</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-chart-line"></i>
-                            <span>Pandas</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-calculator"></i>
-                            <span>NumPy</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-project-diagram"></i>
-                            <span>Jupyter</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category hidden">
-                    <h3>Visualization & Tools</h3>
-                    <div class="tags">
-                        <div class="skill-icon-card">
-                            <i class="fas fa-chart-bar"></i>
-                            <span>Power BI</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-chart-pie"></i>
-                            <span>Tableau</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fab fa-git-alt"></i>
-                            <span>Git</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-tools"></i>
-                            <span>Retool</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fab fa-docker"></i>
-                            <span>Docker</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category hidden">
-                    <h3>Blockchain & Web3</h3>
-                    <div class="tags">
-                        <div class="skill-icon-card">
-                            <i class="fab fa-ethereum"></i>
-                            <span>Ethereum</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-link"></i>
-                            <span>Blockchain</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-coins"></i>
-                            <span>Smart Contracts</span>
-                        </div>
-                        <div class="skill-icon-card">
-                            <i class="fas fa-vote-yea"></i>
-                            <span>DApps</span>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="content-section">
-            <div class="container hidden center-text" style="text-align: center;">
-                <h2 class="section-title"><i class="fas fa-envelope"></i> Get In Touch</h2>
-                <p>Open to discussing data engineering trends, collaborations, or badminton matches!</p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/shivskm/" class="social-icon"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/sh1vkumar" class="social-icon"><i class="fab fa-github"></i></a>
-                    <a href="mailto:shivakumar.marulshettty@gmai.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <span class="section-eyebrow mono">07 // CONNECT</span>
+                    <h2>Let's build something resilient.</h2>
+                    <p>
+                        Always happy to talk modern data stacks, pipeline architecture, AI agents for databases,
+                        or a competitive match of badminton in Amsterdam.
+                    </p>
+
+                    <div class="contact-actions">
+                        <a href="https://www.linkedin.com/in/shivskm/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span>Connect on LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/sh1vkumar" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            <i class="fab fa-github"></i>
+                            <span>Follow on GitHub</span>
+                        </a>
+                        <button id="copy-email-btn" class="btn btn-secondary" type="button" data-email="shivakumar.marulshettty@gmail.com">
+                            <i class="fas fa-copy"></i>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
-<!-- 
-        <footer>
-            <p>&copy; 2025 Shivsk. Built with coffee and code.</p>
-        </footer> -->
     </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="mono">&copy; <span id="current-year">2026</span> Shiv &middot; Amsterdam, NL</p>
+            <a href="#hero" class="back-to-top mono">
+                <span>Back to top</span>
+                <i class="fas fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
